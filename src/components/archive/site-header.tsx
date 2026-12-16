@@ -20,7 +20,7 @@ export function SiteHeader() {
   className="size-6 object-contain"
 />
           <span className="font-display text-2xl leading-none italic">
-            Back Catalog
+            The Stronghold
           </span>
           <span className="hidden font-mono text-[0.65rem] uppercase tracking-widest text-muted-foreground sm:inline">
             {artist.name}
