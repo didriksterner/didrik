@@ -72,38 +72,6 @@ function Home() {
         </dl>
       </section>
 
-      <section className="mx-auto max-w-content px-4 py-16 sm:px-6">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">
-              The shelf
-            </p>
-            <h2 className="mt-2 font-display text-5xl">{home.shelfTitle}</h2>
-          </div>
-          <Link
-            to="/archive"
-            search={{}}
-            className="hidden items-center gap-2 rounded-sm font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:inline-flex"
-          >
-            Open the archive <ArrowRight className="size-3.5" />
-          </Link>
-        </div>
-      </section>
-      <div className="-mt-6 overflow-x-auto pb-6 [scrollbar-width:thin]">
-        <ul className="flex w-max gap-6 px-4 sm:px-[max(1.5rem,calc((100vw-var(--content-width))/2+1.5rem))]">
-          {projects.map((p, i) => (
-            <li key={p.slug} className="w-56 shrink-0 sm:w-64">
-              <ProjectCard
-                project={p}
-                width={256}
-                className="rise"
-                style={{ animationDelay: `${0.1 + i * 0.05}s` }}
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-
       {bench.length > 0 && (
         <section className="mx-auto max-w-content px-4 py-16 sm:px-6">
           {bench.map((p) => (
