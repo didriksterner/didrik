@@ -14,9 +14,11 @@ export function SiteHeader() {
           to="/"
           className="group flex items-baseline gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
-          <span className="relative grid size-6 place-items-center self-center rounded-full bg-foreground">
-            <span className="size-2 rounded-full bg-primary transition-transform group-hover:scale-125 motion-reduce:transition-none" />
-          </span>
+          <img
+  src="/search-icon.svg"
+  alt=""
+  className="size-6 object-contain"
+/>
           <span className="font-display text-2xl leading-none italic">
             Back Catalog
           </span>
