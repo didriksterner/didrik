@@ -15,7 +15,7 @@ export function SiteHeader() {
           className="group flex items-baseline gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <img
-  src="/search-icon.svg"
+  src="/favicon.svg"
   alt=""
   className="size-6 object-contain"
 />
