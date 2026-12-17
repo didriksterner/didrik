@@ -52,6 +52,7 @@ export const projectInput = z.object({
         title: text(200).min(1, 'Track needs a title'),
         duration: z.number().int().min(0).max(86400),
         note: text(120).optional(),
+        lyrics: text(20000).optional(),
         audioId: uploadIdSchema.optional(),
         audioName: text(255).optional(),
       }),
