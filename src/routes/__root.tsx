@@ -11,6 +11,11 @@ import { getCatalog } from '@/lib/catalog.functions'
 
 import '../styles.css'
 
+// Small copies of public/favicon.jpg from the Image CDN (the original is 3000x3000).
+const favicon = '/.netlify/images?url=/favicon.jpg&w=64&h=64&fit=cover&fm=png'
+const touchIcon =
+  '/.netlify/images?url=/favicon.jpg&w=180&h=180&fit=cover&fm=png'
+
 const siteName = 'Back Catalog — a living archive of music projects'
 const siteDescription =
   'Every album, EP, single, demo and collaboration in one place — listen, browse the timeline, and read the story behind each project.'
@@ -52,8 +57,8 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      { rel: 'icon', href: '/favicon.jpg?v=2', type: 'image/jpeg' },
-      { rel: 'shortcut icon', href: '/favicon.jpg?v=2', type: 'image/jpeg' }
+      { rel: 'icon', href: favicon, type: 'image/png' },
+      { rel: 'apple-touch-icon', href: touchIcon },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',

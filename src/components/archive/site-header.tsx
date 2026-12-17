@@ -2,6 +2,9 @@ import { Link } from '@tanstack/react-router'
 
 import { useCatalog } from '@/lib/use-catalog'
 
+// The source JPG is 3000x3000, so request a small copy from the Image CDN.
+const logoSrc = '/.netlify/images?url=/favicon.jpg&w=48&h=48&fit=cover&fm=webp'
+
 const navLink =
   'rounded-sm px-2 py-1 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
@@ -15,10 +18,12 @@ export function SiteHeader() {
           className="group flex items-baseline gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <img
-  src="/favicon.svg"
-  alt=""
-  className="size-6 object-contain"
-/>
+            src={logoSrc}
+            alt=""
+            width={24}
+            height={24}
+            className="size-6 self-center rounded-sm object-cover"
+          />
           <span className="font-display text-2xl leading-none italic">
             Stronghold Songs
           </span>
