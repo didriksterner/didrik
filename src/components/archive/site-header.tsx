@@ -43,7 +43,7 @@ export function SiteHeader() {
             search={{ view: 'timeline' }}
             className={`${navLink} hidden sm:inline`}
           >
-            Timeline
+            Upcoming
           </Link>
         </nav>
       </div>
