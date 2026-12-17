@@ -44,6 +44,7 @@ export const projectFormSchema = z.object({
           'Use minutes:seconds, e.g. 4:12',
         ),
       note: z.string().trim().max(120),
+      lyrics: z.string().max(20000).optional(),
       /** '' without a recording, `pending:…` while uploading, else the upload id. */
       audioId: z.string(),
       audioName: z.string(),
@@ -115,6 +116,7 @@ export function projectToForm(
       title: t.title,
       duration: formatDuration(t.duration),
       note: t.note ?? '',
+      lyrics: t.lyrics ?? '',
       audioId: t.audioId ?? '',
       audioName: t.audioName ?? '',
     })),
@@ -149,6 +151,7 @@ export function formToInput(v: ProjectFormValues): ProjectInput {
       title: t.title.trim(),
       duration: parseDuration(t.duration) ?? 0,
       ...(t.note.trim() ? { note: t.note.trim() } : {}),
+      ...(t.lyrics?.trim() ? { lyrics: t.lyrics.trim() } : {}),
       ...(t.audioId ? { audioId: t.audioId, audioName: t.audioName } : {}),
     })),
     files: v.files.map(({ uploadId, fileName, bytes, ...rest }) =>

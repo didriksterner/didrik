@@ -38,6 +38,7 @@ export type Track = {
   /** Length in seconds. */
   duration: number
   note?: string
+  lyrics?: string
   /** Uploaded recording, streamed from `/audio/<audioId>`. */
   audioId?: string
   audioName?: string

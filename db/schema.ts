@@ -15,6 +15,7 @@ export type TrackRow = {
   title: string
   duration: number
   note?: string
+  lyrics?:string
   audioId?: string
   audioName?: string
 }

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Pause, Play, SkipBack, SkipForward, X } from 'lucide-react'
+import { AlignLeft, Pause, Play, SkipBack, SkipForward, X } from 'lucide-react'
 import {
   createContext,
   useCallback,
@@ -16,6 +16,7 @@ import { cdnImage, formatDuration } from '@/lib/format'
 import { audioUrl } from '@/lib/upload-limits'
 import { useCatalog } from '@/lib/use-catalog'
 import { Cover } from './cover'
+import { LyricsPanel } from './lyrics-panel'
 
 /**
  * Archive-wide player. Tracks with an uploaded recording play through a real
@@ -314,11 +315,13 @@ export function PlayerBar() {
     seek,
     stop,
   } = usePlayer()
+  const [lyricsOpen, setLyricsOpen] = useState(false)
   if (!nowPlaying) return null
 
   const { project, index } = nowPlaying
   const track = project.tracks[index]
   const pct = duration > 0 ? Math.min(100, (position / duration) * 100) : 0
+  const showLyrics = lyricsOpen && Boolean(track.lyrics)
 
   return (
     <div
@@ -326,99 +329,122 @@ export function PlayerBar() {
       aria-label="Player"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-popover/95 backdrop-blur-md rise"
     >
-      <div
-        className={`absolute inset-x-0 top-0 h-px bg-primary ${hasAudio ? '' : 'transition-[width] duration-1000 ease-linear motion-reduce:transition-none'}`}
-        style={{ width: `${pct}%` }}
+      <LyricsPanel
+        id="player-lyrics"
+        open={showLyrics}
+        lyrics={track.lyrics}
+        resetKey={`${project.slug}-${index}`}
       />
-      <div className="mx-auto flex max-w-content items-center gap-3 px-4 py-2.5 sm:gap-5 sm:px-6">
-        <Link
-          to="/projects/$slug"
-          params={{ slug: project.slug }}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          <div className="size-11 shrink-0 overflow-hidden rounded-sm">
-            <Cover project={project} width={44} />
-          </div>
-          <div className="min-w-0">
-            <p className="flex items-center gap-2 truncate text-sm font-medium">
-              {playing && !(hasAudio && buffering) && <Equalizer />}
-              <span className="truncate">{track.title}</span>
-            </p>
-            <p className="truncate font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground">
-              {project.artist} · {project.title}
-            </p>
-          </div>
-        </Link>
+      <div className={`relative ${showLyrics ? 'border-t border-border' : ''}`}>
+        <div
+          className={`absolute inset-x-0 top-0 h-px bg-primary ${hasAudio ? '' : 'transition-[width] duration-1000 ease-linear motion-reduce:transition-none'}`}
+          style={{ width: `${pct}%` }}
+        />
+        <div className="mx-auto flex max-w-content items-center gap-3 px-4 py-2.5 sm:gap-5 sm:px-6">
+          <Link
+            to="/projects/$slug"
+            params={{ slug: project.slug }}
+            className="flex min-w-0 flex-1 items-center gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            <div className="size-11 shrink-0 overflow-hidden rounded-sm">
+              <Cover project={project} width={44} />
+            </div>
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 truncate text-sm font-medium">
+                {playing && !(hasAudio && buffering) && <Equalizer />}
+                <span className="truncate">{track.title}</span>
+              </p>
+              <p className="truncate font-mono text-[0.7rem] uppercase tracking-wider text-muted-foreground">
+                {project.artist} · {project.title}
+              </p>
+            </div>
+          </Link>
 
-        <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous track"
+              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <SkipBack className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? 'Pause' : 'Play'}
+              className="grid size-10 place-items-center rounded-full bg-foreground text-background transition-transform hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
+            >
+              {playing ? (
+                <Pause className="size-4 fill-current" />
+              ) : (
+                <Play className="size-4 translate-x-px fill-current" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next track"
+              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <SkipForward className="size-4" />
+            </button>
+          </div>
+
+          <div className="hidden flex-1 items-center gap-3 md:flex">
+            <span className="w-10 text-right font-mono text-xs tabular-nums text-muted-foreground">
+              {formatDuration(position)}
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={Math.max(1, Math.round(duration))}
+              step={1}
+              value={Math.min(Math.round(position), Math.round(duration))}
+              onChange={(e) => seek(Number(e.target.value))}
+              aria-label="Seek"
+              className="h-1 flex-1 cursor-pointer accent-primary"
+            />
+            <span className="w-10 font-mono text-xs tabular-nums text-muted-foreground">
+              {formatDuration(duration)}
+            </span>
+          </div>
+
+          <span
+            className="hidden font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground/70 lg:inline"
+            aria-live="polite"
+          >
+            {!hasAudio
+              ? 'Silent preview · no recording'
+              : buffering && playing
+                ? 'Loading…'
+                : ''}
+          </span>
+
+          {track.lyrics && (
+            <button
+              type="button"
+              onClick={() => setLyricsOpen((o) => !o)}
+              aria-label={showLyrics ? 'Hide lyrics' : 'Show lyrics'}
+              aria-expanded={showLyrics}
+              aria-controls="player-lyrics"
+              className={`grid size-9 place-items-center rounded-full transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
+                showLyrics ? 'text-primary' : 'text-muted-foreground'
+              }`}
+            >
+              <AlignLeft className="size-4" />
+            </button>
+          )}
+
           <button
             type="button"
-            onClick={prev}
-            aria-label="Previous track"
-            className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            onClick={stop}
+            aria-label="Close player"
+            className="grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
-            <SkipBack className="size-4" />
-          </button>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={playing ? 'Pause' : 'Play'}
-            className="grid size-10 place-items-center rounded-full bg-foreground text-background transition-transform hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none"
-          >
-            {playing ? (
-              <Pause className="size-4 fill-current" />
-            ) : (
-              <Play className="size-4 translate-x-px fill-current" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="Next track"
-            className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            <SkipForward className="size-4" />
+            <X className="size-4" />
           </button>
         </div>
-
-        <div className="hidden flex-1 items-center gap-3 md:flex">
-          <span className="w-10 text-right font-mono text-xs tabular-nums text-muted-foreground">
-            {formatDuration(position)}
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={Math.max(1, Math.round(duration))}
-            step={1}
-            value={Math.min(Math.round(position), Math.round(duration))}
-            onChange={(e) => seek(Number(e.target.value))}
-            aria-label="Seek"
-            className="h-1 flex-1 cursor-pointer accent-primary"
-          />
-          <span className="w-10 font-mono text-xs tabular-nums text-muted-foreground">
-            {formatDuration(duration)}
-          </span>
-        </div>
-
-        <span
-          className="hidden font-mono text-[0.6rem] uppercase tracking-widest text-muted-foreground/70 lg:inline"
-          aria-live="polite"
-        >
-          {!hasAudio
-            ? 'Silent preview · no recording'
-            : buffering && playing
-              ? 'Loading…'
-              : ''}
-        </span>
-
-        <button
-          type="button"
-          onClick={stop}
-          aria-label="Close player"
-          className="grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          <X className="size-4" />
-        </button>
       </div>
     </div>
   )

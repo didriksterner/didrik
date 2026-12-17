@@ -54,6 +54,7 @@ import { PartialDateInput } from './partial-date-input'
 import { ProgressSlider } from './progress-slider'
 import { FilePickButton } from './file-pick-button'
 import { TrackAudioStatus, useTrackAudio } from './track-audio'
+import { TrackLyricsField } from './track-lyrics-field'
 import { VaultFileStatus, useVaultUploads } from './vault-section'
 import {
   type ProjectFormValues,
@@ -402,6 +403,7 @@ export function ProjectForm({ id, initial, artists }: Props) {
                     />
                   </RowField>
                   <TrackAudioStatus form={form} index={i} audio={songs} />
+                  <TrackLyricsField form={form} index={i} />
                 </li>
               ))}
             </ol>

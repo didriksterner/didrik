@@ -156,6 +156,7 @@ export const saveProject = createServerFn({ method: 'POST' })
           title: t.title,
           duration: t.duration,
           ...(t.note ? { note: t.note } : {}),
+          ...(t.lyrics ? { lyrics: t.lyrics } : {}),
           ...(row ? { audioId: row.id, audioName: row.filename } : {}),
         }
       }),
