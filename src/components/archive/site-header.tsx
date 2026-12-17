@@ -12,7 +12,7 @@ export function SiteHeader() {
   const { artist } = useCatalog()
   return (
     <header className="sticky top-0 z-30 border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-content items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-content items-start justify-between gap-4 px-4 sm:px-6">
         <Link
           to="/"
           className="group flex items-baseline gap-3 rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
@@ -40,7 +40,7 @@ export function SiteHeader() {
           </Link>
           <Link
             to="/archive"
-            search={{ view: 'timeline' }}
+            search={{ status: 'in progress' }}
             className={`${navLink} hidden sm:inline`}
           >
             Upcoming
