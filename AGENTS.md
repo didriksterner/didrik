@@ -39,7 +39,7 @@ Current state:
 
 ```
 ├── public
-│   ├── favicon.svg
+│   ├── favicon.jpg   # Site icon and header logo (3000px — serve via the Image CDN).
 │   └── img/        # Generated cover art (large PNGs — always serve via cdnImage(), never directly).
 ├── src
 │   ├── components
