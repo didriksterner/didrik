@@ -329,7 +329,7 @@ function EmptyHome({ artist }: { artist: Artist }) {
         <span className="italic text-primary">being filled.</span>
       </h1>
       {artist.bio && (
-        <p className="mt-6 max-w-reading leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-[350px] whitespace-pre-line leading-relaxed text-muted-foreground">
           {artist.bio}
         </p>
       )}
