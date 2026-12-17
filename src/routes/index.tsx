@@ -207,8 +207,8 @@ function Hero({
         aria-hidden
         className="pointer-events-none absolute -top-40 right-[-10%] size-[42rem] rounded-full bg-primary/10 blur-3xl"
       />
-      <div className="relative mx-auto grid max-w-content items-center gap-12 px-4 pt-14 pb-16 sm:px-6 md:pt-20 lg:grid-cols-[1.1fr_1fr]">
-        <div>
+      <div className="relative mx-auto grid max-w-content items-start gap-12 px-4 pt-14 pb-16 sm:px-6 md:pt-20 lg:grid-cols-[1.1fr_1fr]">
+        <div className="-mt-8">
           <p
             className="rise font-mono text-xs uppercase tracking-widest text-muted-foreground"
             style={{ animationDelay: '0.05s' }}

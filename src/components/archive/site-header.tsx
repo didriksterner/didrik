@@ -40,7 +40,7 @@ export function SiteHeader() {
           </Link>
           <Link
             to="/archive"
-            search={{ status: 'in progress' }}
+            search={{ status: 'in-progress' }}
             className={`${navLink} hidden sm:inline`}
           >
             Upcoming
