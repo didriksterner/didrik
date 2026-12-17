@@ -52,7 +52,8 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      { rel: 'icon', href: '/favicon.jpg', type: 'image/jpeg' },
+      { rel: 'icon', href: '/favicon.jpg?v=2', type: 'image/jpeg' },
+      { rel: 'shortcut icon', href: '/favicon.jpg?v=2', type: 'image/jpeg' }
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',
