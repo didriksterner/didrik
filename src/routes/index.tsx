@@ -140,7 +140,6 @@ function Home() {
               {home.aboutAccent}
             </span>
           </h2>
-          <p className="mt-6 max-w-reading leading-relaxed text-muted-foreground">
           <p className="mt-6 max-w-[350px] whitespace-pre-line leading-relaxed text-muted-foreground">
             {artist.bio}
           </p>
