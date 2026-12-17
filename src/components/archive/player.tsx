@@ -316,26 +316,51 @@ export function PlayerBar() {
     stop,
   } = usePlayer()
   const [lyricsOpen, setLyricsOpen] = useState(false)
+  const showLyrics =
+    lyricsOpen &&
+    Boolean(nowPlaying?.project.tracks[nowPlaying.index]?.lyrics)
+
+  // Fullscreen lyrics: Escape closes them, and the page behind stays put.
+  useEffect(() => {
+    if (!showLyrics) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLyricsOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [showLyrics])
+
   if (!nowPlaying) return null
 
   const { project, index } = nowPlaying
   const track = project.tracks[index]
   const pct = duration > 0 ? Math.min(100, (position / duration) * 100) : 0
-  const showLyrics = lyricsOpen && Boolean(track.lyrics)
 
   return (
     <div
       role="region"
       aria-label="Player"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-popover/95 backdrop-blur-md rise"
+      className={`fixed inset-x-0 bottom-0 border-t border-border rise ${
+        showLyrics
+          ? 'top-0 z-50 flex flex-col bg-popover'
+          : 'z-40 bg-popover/95 backdrop-blur-md'
+      }`}
     >
       <LyricsPanel
         id="player-lyrics"
         open={showLyrics}
         lyrics={track.lyrics}
         resetKey={`${project.slug}-${index}`}
+        title={track.title}
+        subtitle={`${project.artist} · ${project.title}`}
+        onClose={() => setLyricsOpen(false)}
       />
-      <div className={`relative ${showLyrics ? 'border-t border-border' : ''}`}>
+      <div className={`relative shrink-0 ${showLyrics ? 'border-t border-border' : ''}`}>
         <div
           className={`absolute inset-x-0 top-0 h-px bg-primary ${hasAudio ? '' : 'transition-[width] duration-1000 ease-linear motion-reduce:transition-none'}`}
           style={{ width: `${pct}%` }}
@@ -427,7 +452,7 @@ export function PlayerBar() {
               onClick={() => setLyricsOpen((o) => !o)}
               aria-label={showLyrics ? 'Hide lyrics' : 'Show lyrics'}
               aria-expanded={showLyrics}
-              aria-controls="player-lyrics"
+              aria-controls={showLyrics ? 'player-lyrics' : undefined}
               className={`grid size-9 place-items-center rounded-full transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
                 showLyrics ? 'text-primary' : 'text-muted-foreground'
               }`}
