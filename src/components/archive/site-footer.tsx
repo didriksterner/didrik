@@ -33,12 +33,6 @@ export function SiteFooter() {
           ) : (
             <p>The archive is empty for now</p>
           )}
-          <Link
-            to="/studio"
-            className="mt-3 inline-block rounded-sm text-muted-foreground/70 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            Studio
-          </Link>
         </div>
       </div>
     </footer>
